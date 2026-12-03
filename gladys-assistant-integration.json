@@ -1,0 +1,1231 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Brewfather",
+  "description": {
+    "en": "Brewfather home brewing: hydrometers, batches, fermentation profile, scenes and widgets.",
+    "fr": "Brassage amateur Brewfather : densimètres, brassins, profil de fermentation, scènes.",
+    "de": "Heimbrauen mit Brewfather: Spindeln, Sude, Gärprofil, Szenen und Widgets.",
+    "es": "Elaboración casera con Brewfather: densímetros, lotes, perfil de fermentación."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-brewfather:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["leisure"],
+  "keywords": [
+    "brewfather",
+    "homebrew",
+    "home brewing",
+    "brassage",
+    "bière",
+    "iSpindel",
+    "Tilt",
+    "RAPT",
+    "Heimbrauen",
+    "cerveza casera"
+  ],
+  "transports": ["cloud"],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-brewfather/main/cover.jpg",
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Brewfather",
+        "fr": "Brewfather",
+        "de": "Brewfather",
+        "es": "Brewfather"
+      },
+      "description": {
+        "en": "How to connect:\n1. In Brewfather, open Settings → API keys and create a key with the “Read Batches” scope (add “Edit Batches” to change a batch status from a scene).\n2. Copy the user id and the key shown there below.\n3. Your hydrometer (iSpindel, Tilt, RAPT Pill, Float…) must send its readings to Brewfather.\n4. In the Discover tab, add your hydrometers.\nBrewfather is a cloud service: Gladys reads it every few minutes.",
+        "fr": "Pour se connecter :\n1. Dans Brewfather, ouvrez Paramètres → API keys et créez une clé avec le droit « Read Batches » (ajoutez « Edit Batches » pour changer le statut d'un brassin depuis une scène).\n2. Copiez ci-dessous l'identifiant utilisateur et la clé qui y sont affichés.\n3. Votre densimètre (iSpindel, Tilt, RAPT Pill, Float…) doit envoyer ses relevés à Brewfather.\n4. Dans l'onglet Découverte, ajoutez vos densimètres.\nBrewfather est un service cloud : Gladys le relève toutes les quelques minutes.",
+        "de": "So verbinden Sie sich:\n1. Öffnen Sie in Brewfather Einstellungen → API keys und legen Sie einen Schlüssel mit der Berechtigung „Read Batches“ an („Edit Batches“ dazu, um den Status eines Suds per Szene zu ändern).\n2. Kopieren Sie die dort angezeigte Benutzer-ID und den Schlüssel unten hinein.\n3. Ihre Spindel (iSpindel, Tilt, RAPT Pill, Float…) muss ihre Messwerte an Brewfather senden.\n4. Fügen Sie im Tab Entdecken Ihre Spindeln hinzu.\nBrewfather ist ein Cloud-Dienst: Gladys fragt ihn alle paar Minuten ab.",
+        "es": "Para conectarse:\n1. En Brewfather, abra Ajustes → API keys y cree una clave con el permiso «Read Batches» (añada «Edit Batches» para cambiar el estado de un lote desde una escena).\n2. Copie abajo el id de usuario y la clave que aparecen allí.\n3. Su densímetro (iSpindel, Tilt, RAPT Pill, Float…) debe enviar sus lecturas a Brewfather.\n4. En la pestaña Descubrir, añada sus densímetros.\nBrewfather es un servicio en la nube: Gladys lo lee cada pocos minutos."
+      },
+      "links": [
+        {
+          "url": "https://docs.brewfather.app/api",
+          "label": {
+            "en": "Brewfather API documentation",
+            "fr": "Documentation de l'API Brewfather",
+            "de": "Dokumentation der Brewfather-API",
+            "es": "Documentación de la API Brewfather"
+          }
+        }
+      ]
+    },
+    {
+      "key": "user_id",
+      "type": "string",
+      "required": true,
+      "label": {
+        "en": "User id",
+        "fr": "Identifiant utilisateur",
+        "de": "Benutzer-ID",
+        "es": "Id de usuario"
+      },
+      "description": {
+        "en": "Shown in Brewfather, Settings → API keys.",
+        "fr": "Affiché dans Brewfather, Paramètres → API keys.",
+        "de": "Angezeigt in Brewfather, Einstellungen → API keys.",
+        "es": "Se muestra en Brewfather, Ajustes → API keys."
+      },
+      "placeholder": {
+        "en": "User id",
+        "fr": "Identifiant utilisateur",
+        "de": "Benutzer-ID",
+        "es": "Id de usuario"
+      }
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      },
+      "description": {
+        "en": "Scope “Read Batches” (and “Edit Batches” for the status action). Sent to Brewfather only.",
+        "fr": "Droit « Read Batches » (et « Edit Batches » pour l'action de statut). Envoyée à Brewfather seulement.",
+        "de": "Berechtigung „Read Batches“ (und „Edit Batches“ für die Status-Aktion). Nur an Brewfather gesendet.",
+        "es": "Permiso «Read Batches» (y «Edit Batches» para la acción de estado). Solo se envía a Brewfather."
+      },
+      "placeholder": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
+      }
+    },
+    {
+      "key": "refresh_minutes",
+      "type": "select",
+      "default": "10",
+      "label": {
+        "en": "Reading interval",
+        "fr": "Intervalle de relevé",
+        "de": "Abfrageintervall",
+        "es": "Intervalo de lectura"
+      },
+      "description": {
+        "en": "A hydrometer sends a reading every 15 minutes or so: reading every 10 minutes is enough.",
+        "fr": "Un densimètre envoie un relevé environ toutes les 15 minutes : relever toutes les 10 minutes suffit.",
+        "de": "Eine Spindel sendet etwa alle 15 Minuten einen Messwert: Alle 10 Minuten abzufragen genügt.",
+        "es": "Un densímetro envía una lectura cada 15 minutos más o menos: leer cada 10 minutos basta."
+      },
+      "options": [
+        {
+          "value": "5",
+          "label": {
+            "en": "Every 5 min",
+            "fr": "Toutes les 5 min",
+            "de": "Alle 5 Min.",
+            "es": "Cada 5 min"
+          }
+        },
+        {
+          "value": "10",
+          "label": {
+            "en": "Every 10 min",
+            "fr": "Toutes les 10 min",
+            "de": "Alle 10 Min.",
+            "es": "Cada 10 min"
+          }
+        },
+        {
+          "value": "15",
+          "label": {
+            "en": "Every 15 min",
+            "fr": "Toutes les 15 min",
+            "de": "Alle 15 Min.",
+            "es": "Cada 15 min"
+          }
+        },
+        {
+          "value": "30",
+          "label": {
+            "en": "Every 30 min",
+            "fr": "Toutes les 30 min",
+            "de": "Alle 30 Min.",
+            "es": "Cada 30 min"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stable_hours",
+      "type": "select",
+      "default": "48",
+      "label": {
+        "en": "Stable gravity after",
+        "fr": "Densité stable après",
+        "de": "Stabile Dichte nach",
+        "es": "Densidad estable tras"
+      },
+      "description": {
+        "en": "The “fermentation stable” trigger fires when the gravity moves by 0.001 at most over this window.",
+        "fr": "Le déclencheur « fermentation stable » se déclenche quand la densité varie de 0,001 au plus sur cette durée.",
+        "de": "Der Auslöser „Gärung stabil“ löst aus, wenn sich die Dichte in diesem Zeitraum um höchstens 0,001 ändert.",
+        "es": "El disparador «fermentación estable» se activa cuando la densidad varía 0,001 como máximo en este periodo."
+      },
+      "options": [
+        {
+          "value": "24",
+          "label": {
+            "en": "24 hours",
+            "fr": "24 heures",
+            "de": "24 Stunden",
+            "es": "24 horas"
+          }
+        },
+        {
+          "value": "48",
+          "label": {
+            "en": "48 hours",
+            "fr": "48 heures",
+            "de": "48 Stunden",
+            "es": "48 horas"
+          }
+        },
+        {
+          "value": "72",
+          "label": {
+            "en": "72 hours",
+            "fr": "72 heures",
+            "de": "72 Stunden",
+            "es": "72 horas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "silent_hours",
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 48,
+      "label": {
+        "en": "No reading after (hours)",
+        "fr": "Sans relevé après (heures)",
+        "de": "Kein Messwert nach (Stunden)",
+        "es": "Sin lectura tras (horas)"
+      },
+      "description": {
+        "en": "The “readings stopped” trigger fires when an active batch gets no reading for this long (empty battery, Wi-Fi).",
+        "fr": "Le déclencheur « relevés interrompus » se déclenche quand un brassin actif ne reçoit plus de relevé pendant cette durée (batterie vide, Wi-Fi).",
+        "de": "Der Auslöser „Messwerte ausgeblieben“ löst aus, wenn ein aktiver Sud so lange keinen Messwert erhält (Batterie leer, WLAN).",
+        "es": "El disparador «lecturas interrumpidas» se activa cuando un lote activo no recibe lecturas durante este tiempo (batería vacía, Wi-Fi)."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the device texts",
+        "fr": "Langue des textes des appareils",
+        "de": "Sprache der Gerätetexte",
+        "es": "Idioma de los textos de los dispositivos"
+      },
+      "description": {
+        "en": "Feature names, batch and step texts. Automatic: the language of the dashboard.",
+        "fr": "Noms des fonctionnalités, textes du brassin et de l'étape. Automatique : la langue du tableau de bord.",
+        "de": "Funktionsnamen, Texte zu Sud und Stufe. Automatisch: die Sprache des Dashboards.",
+        "es": "Nombres de las funciones, textos del lote y de la etapa. Automático: el idioma del panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
+    },
+    {
+      "key": "data_use",
+      "type": "section",
+      "label": {
+        "en": "Your data",
+        "fr": "Vos données",
+        "de": "Ihre Daten",
+        "es": "Sus datos"
+      },
+      "description": {
+        "en": "The integration reads your batches and their readings (and changes a batch status only when a scene asks for it), with your own key. It talks to api.brewfather.app only: nothing goes to the author of the integration nor to any other service, and what it keeps (the gravity of the last 7 days, for the triggers) stays in your Gladys. Delete the key in Brewfather to stop it at any time.",
+        "fr": "L'intégration lit vos brassins et leurs relevés (et ne change le statut d'un brassin que si une scène le demande), avec votre propre clé. Elle ne parle qu'à api.brewfather.app : rien ne part chez l'auteur de l'intégration ni vers un autre service, et ce qu'elle garde (la densité des 7 derniers jours, pour les déclencheurs) reste dans votre Gladys. Supprimez la clé dans Brewfather pour l'arrêter à tout moment.",
+        "de": "Die Integration liest Ihre Sude und deren Messwerte (und ändert den Status eines Suds nur, wenn eine Szene es verlangt), mit Ihrem eigenen Schlüssel. Sie spricht nur mit api.brewfather.app: Nichts geht an den Autor der Integration oder an einen anderen Dienst, und was sie behält (die Dichte der letzten 7 Tage, für die Auslöser), bleibt in Ihrem Gladys. Löschen Sie den Schlüssel in Brewfather, um sie jederzeit zu stoppen.",
+        "es": "La integración lee sus lotes y sus lecturas (y solo cambia el estado de un lote si una escena lo pide), con su propia clave. Solo habla con api.brewfather.app: nada va al autor de la integración ni a otro servicio, y lo que guarda (la densidad de los últimos 7 días, para los disparadores) se queda en su Gladys. Elimine la clave en Brewfather para detenerla en cualquier momento."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Reads the batches now and lists those in progress with their hydrometer.",
+        "fr": "Relève les brassins et liste ceux en cours avec leur densimètre.",
+        "de": "Liest die Sude jetzt und listet die laufenden mit ihrer Spindel auf.",
+        "es": "Lee los lotes ahora y lista los que están en curso con su densímetro."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "fermentation",
+      "icon": "activity",
+      "label": {
+        "en": "Fermentations",
+        "fr": "Fermentations",
+        "de": "Gärungen",
+        "es": "Fermentaciones"
+      },
+      "description": {
+        "en": "Batches fermenting and conditioning: gravity, temperature, ABV, profile step.",
+        "fr": "Brassins en fermentation et en garde : densité, température, alcool, étape du profil.",
+        "de": "Sude in Gärung und Reifung: Dichte, Temperatur, Alkohol, Profilstufe.",
+        "es": "Lotes fermentando y madurando: densidad, temperatura, alcohol, etapa del perfil."
+      },
+      "action_timeout_seconds": 60
+    },
+    {
+      "key": "gravity",
+      "icon": "trending-down",
+      "label": {
+        "en": "Gravity curve",
+        "fr": "Courbe de densité",
+        "de": "Dichtekurve",
+        "es": "Curva de densidad"
+      },
+      "description": {
+        "en": "The gravity of one batch since its start, with its ABV and attenuation.",
+        "fr": "La densité d'un brassin depuis son début, avec son alcool et son atténuation.",
+        "de": "Die Dichte eines Suds seit Beginn, mit Alkohol und Vergärungsgrad.",
+        "es": "La densidad de un lote desde su inicio, con su alcohol y su atenuación."
+      },
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Hydrometer",
+            "fr": "Densimètre",
+            "de": "Spindel",
+            "es": "Densímetro"
+          },
+          "description": {
+            "en": "Its batch. Empty: the first batch fermenting.",
+            "fr": "Son brassin. Vide : le premier brassin en fermentation.",
+            "de": "Sein Sud. Leer: der erste gärende Sud.",
+            "es": "Su lote. Vacío: el primer lote fermentando."
+          }
+        }
+      ],
+      "action_timeout_seconds": 60
+    },
+    {
+      "key": "status",
+      "icon": "cloud",
+      "label": {
+        "en": "Brewfather",
+        "fr": "Brewfather",
+        "de": "Brewfather",
+        "es": "Brewfather"
+      },
+      "description": {
+        "en": "Connection to the Brewfather API, batches in progress, calls of the hour.",
+        "fr": "Connexion à l'API Brewfather, brassins en cours, appels de l'heure.",
+        "de": "Verbindung zur Brewfather-API, laufende Sude, Aufrufe der Stunde.",
+        "es": "Conexión a la API Brewfather, lotes en curso, llamadas de la hora."
+      },
+      "action_timeout_seconds": 60
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "batch_status_changed",
+      "label": {
+        "en": "The status of a batch changes",
+        "fr": "Le statut d'un brassin change",
+        "de": "Der Status eines Suds ändert sich",
+        "es": "Cambia el estado de un lote"
+      },
+      "description": {
+        "en": "In Brewfather (planning, brewing, fermenting, conditioning…), never by Gladys itself; seen at the next reading.",
+        "fr": "Dans Brewfather (planifié, brassage, fermentation, garde…), jamais par Gladys elle-même ; vu au relevé suivant.",
+        "de": "In Brewfather (Planung, Brauen, Gärung, Reifung…), nie durch Gladys selbst; bei der nächsten Abfrage erkannt.",
+        "es": "En Brewfather (planificado, elaboración, fermentando, maduración…), nunca por Gladys; visto en la siguiente lectura."
+      },
+      "fields": [
+        {
+          "key": "status",
+          "type": "select",
+          "label": {
+            "en": "New status",
+            "fr": "Nouveau statut",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
+          "description": {
+            "en": "Empty: any status.",
+            "fr": "Vide : n'importe quel statut.",
+            "de": "Leer: jeder Status.",
+            "es": "Vacío: cualquier estado."
+          },
+          "options": [
+            {
+              "value": "Planning",
+              "label": {
+                "en": "Planning",
+                "fr": "Planifié",
+                "de": "Planung",
+                "es": "Planificado"
+              }
+            },
+            {
+              "value": "Brewing",
+              "label": {
+                "en": "Brewing",
+                "fr": "Brassage",
+                "de": "Brauen",
+                "es": "Elaboración"
+              }
+            },
+            {
+              "value": "Fermenting",
+              "label": {
+                "en": "Fermenting",
+                "fr": "Fermentation",
+                "de": "Gärung",
+                "es": "Fermentando"
+              }
+            },
+            {
+              "value": "Conditioning",
+              "label": {
+                "en": "Conditioning",
+                "fr": "Garde",
+                "de": "Reifung",
+                "es": "Maduración"
+              }
+            },
+            {
+              "value": "Completed",
+              "label": {
+                "en": "Completed",
+                "fr": "Terminé",
+                "de": "Fertig",
+                "es": "Terminado"
+              }
+            },
+            {
+              "value": "Archived",
+              "label": {
+                "en": "Archived",
+                "fr": "Archivé",
+                "de": "Archiviert",
+                "es": "Archivado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer (external id, empty if none)",
+            "fr": "Densimètre (identifiant externe, vide si aucun)",
+            "de": "Spindel (externe ID, leer wenn keine)",
+            "es": "Densímetro (id externo, vacío si no hay)"
+          }
+        },
+        {
+          "key": "batch_name",
+          "type": "string",
+          "label": {
+            "en": "Batch name",
+            "fr": "Nom du brassin",
+            "de": "Name des Suds",
+            "es": "Nombre del lote"
+          }
+        },
+        {
+          "key": "batch_number",
+          "type": "number",
+          "label": {
+            "en": "Batch number",
+            "fr": "Numéro du brassin",
+            "de": "Sudnummer",
+            "es": "Número de lote"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "New status",
+            "fr": "Nouveau statut",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous_status",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "Statut précédent",
+            "de": "Vorheriger Status",
+            "es": "Estado anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fermentation_stable",
+      "label": {
+        "en": "The fermentation is stable",
+        "fr": "La fermentation est stable",
+        "de": "Die Gärung ist stabil",
+        "es": "La fermentación es estable"
+      },
+      "description": {
+        "en": "The gravity of a fermenting batch moved by 0.001 at most over the window of the configuration (48 hours by default).",
+        "fr": "La densité d'un brassin en fermentation a varié de 0,001 au plus sur la durée de la configuration (48 heures par défaut).",
+        "de": "Die Dichte eines gärenden Suds hat sich im Zeitraum der Konfiguration (standardmäßig 48 Stunden) um höchstens 0,001 geändert.",
+        "es": "La densidad de un lote en fermentación ha variado 0,001 como máximo en el periodo de la configuración (48 horas por defecto)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Hydrometer",
+            "fr": "Densimètre",
+            "de": "Spindel",
+            "es": "Densímetro"
+          },
+          "description": {
+            "en": "Empty: every hydrometer.",
+            "fr": "Vide : tous les densimètres.",
+            "de": "Leer: alle Spindeln.",
+            "es": "Vacío: todos los densímetros."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer (external id, empty if none)",
+            "fr": "Densimètre (identifiant externe, vide si aucun)",
+            "de": "Spindel (externe ID, leer wenn keine)",
+            "es": "Densímetro (id externo, vacío si no hay)"
+          }
+        },
+        {
+          "key": "batch_name",
+          "type": "string",
+          "label": {
+            "en": "Batch name",
+            "fr": "Nom du brassin",
+            "de": "Name des Suds",
+            "es": "Nombre del lote"
+          }
+        },
+        {
+          "key": "batch_number",
+          "type": "number",
+          "label": {
+            "en": "Batch number",
+            "fr": "Numéro du brassin",
+            "de": "Sudnummer",
+            "es": "Número de lote"
+          }
+        },
+        {
+          "key": "gravity",
+          "type": "number",
+          "label": {
+            "en": "Gravity (SG)",
+            "fr": "Densité (SG)",
+            "de": "Dichte (SG)",
+            "es": "Densidad (SG)"
+          }
+        },
+        {
+          "key": "abv",
+          "type": "number",
+          "label": {
+            "en": "Alcohol (% ABV)",
+            "fr": "Alcool (% vol.)",
+            "de": "Alkohol (% vol.)",
+            "es": "Alcohol (% vol.)"
+          }
+        },
+        {
+          "key": "attenuation",
+          "type": "number",
+          "label": {
+            "en": "Attenuation (%)",
+            "fr": "Atténuation (%)",
+            "de": "Vergärungsgrad (%)",
+            "es": "Atenuación (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fermentation_step_started",
+      "label": {
+        "en": "A fermentation step starts",
+        "fr": "Une étape de fermentation commence",
+        "de": "Eine Gärstufe beginnt",
+        "es": "Empieza una etapa de fermentación"
+      },
+      "description": {
+        "en": "A new step of the fermentation profile of a batch (primary, diacetyl rest, cold crash…): set your fermentation chamber to its temperature.",
+        "fr": "Une nouvelle étape du profil de fermentation d'un brassin (primaire, repos diacétyle, cold crash…) : réglez votre chambre de fermentation à sa température.",
+        "de": "Eine neue Stufe des Gärprofils eines Suds (Hauptgärung, Diacetylrast, Cold Crash…): Stellen Sie Ihre Gärkammer auf ihre Temperatur.",
+        "es": "Una nueva etapa del perfil de fermentación de un lote (primaria, reposo de diacetilo, cold crash…): ajuste su cámara de fermentación a su temperatura."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Hydrometer",
+            "fr": "Densimètre",
+            "de": "Spindel",
+            "es": "Densímetro"
+          },
+          "description": {
+            "en": "Empty: every hydrometer.",
+            "fr": "Vide : tous les densimètres.",
+            "de": "Leer: alle Spindeln.",
+            "es": "Vacío: todos los densímetros."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer (external id, empty if none)",
+            "fr": "Densimètre (identifiant externe, vide si aucun)",
+            "de": "Spindel (externe ID, leer wenn keine)",
+            "es": "Densímetro (id externo, vacío si no hay)"
+          }
+        },
+        {
+          "key": "batch_name",
+          "type": "string",
+          "label": {
+            "en": "Batch name",
+            "fr": "Nom du brassin",
+            "de": "Name des Suds",
+            "es": "Nombre del lote"
+          }
+        },
+        {
+          "key": "batch_number",
+          "type": "number",
+          "label": {
+            "en": "Batch number",
+            "fr": "Numéro du brassin",
+            "de": "Sudnummer",
+            "es": "Número de lote"
+          }
+        },
+        {
+          "key": "step_name",
+          "type": "string",
+          "label": {
+            "en": "Step",
+            "fr": "Étape",
+            "de": "Stufe",
+            "es": "Etapa"
+          }
+        },
+        {
+          "key": "target_temperature",
+          "type": "number",
+          "label": {
+            "en": "Step temperature (°C)",
+            "fr": "Température de l'étape (°C)",
+            "de": "Stufentemperatur (°C)",
+            "es": "Temperatura de la etapa (°C)"
+          }
+        },
+        {
+          "key": "previous_temperature",
+          "type": "number",
+          "label": {
+            "en": "Previous temperature (°C)",
+            "fr": "Température précédente (°C)",
+            "de": "Vorherige Temperatur (°C)",
+            "es": "Temperatura anterior (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "batch_event_due",
+      "label": {
+        "en": "A batch reminder is due",
+        "fr": "Un rappel de brassin arrive",
+        "de": "Eine Sud-Erinnerung ist fällig",
+        "es": "Llega un recordatorio de lote"
+      },
+      "description": {
+        "en": "A reminder of the batch in Brewfather comes due: dry hop, bottling day, end of fermentation…",
+        "fr": "Un rappel du brassin dans Brewfather arrive à échéance : houblonnage à cru, embouteillage, fin de fermentation…",
+        "de": "Eine Erinnerung des Suds in Brewfather ist fällig: Hopfenstopfen, Abfülltag, Gärende…",
+        "es": "Vence un recordatorio del lote en Brewfather: dry hop, embotellado, fin de fermentación…"
+      },
+      "fields": [
+        {
+          "key": "event_type",
+          "type": "select",
+          "label": {
+            "en": "Reminder",
+            "fr": "Rappel",
+            "de": "Erinnerung",
+            "es": "Recordatorio"
+          },
+          "description": {
+            "en": "Empty: every reminder.",
+            "fr": "Vide : tous les rappels.",
+            "de": "Leer: alle Erinnerungen.",
+            "es": "Vacío: todos los recordatorios."
+          },
+          "options": [
+            {
+              "value": "event-batch-dry-hop",
+              "label": {
+                "en": "Dry hop",
+                "fr": "Houblonnage à cru",
+                "de": "Hopfenstopfen",
+                "es": "Dry hop"
+              }
+            },
+            {
+              "value": "event-batch-ferm-step",
+              "label": {
+                "en": "Fermentation step",
+                "fr": "Étape de fermentation",
+                "de": "Gärstufe",
+                "es": "Etapa de fermentación"
+              }
+            },
+            {
+              "value": "event-batch-ferm-completed",
+              "label": {
+                "en": "Fermentation completed",
+                "fr": "Fin de fermentation",
+                "de": "Gärung beendet",
+                "es": "Fin de la fermentación"
+              }
+            },
+            {
+              "value": "event-batch-bottling-day",
+              "label": {
+                "en": "Bottling day",
+                "fr": "Jour d'embouteillage",
+                "de": "Abfülltag",
+                "es": "Día de embotellado"
+              }
+            },
+            {
+              "value": "event-batch-brew-day",
+              "label": {
+                "en": "Brew day",
+                "fr": "Jour de brassage",
+                "de": "Brautag",
+                "es": "Día de elaboración"
+              }
+            },
+            {
+              "value": "event-batch-brew-day-reminder",
+              "label": {
+                "en": "Brew day reminder",
+                "fr": "Rappel du jour de brassage",
+                "de": "Brautag-Erinnerung",
+                "es": "Recordatorio del día de elaboración"
+              }
+            },
+            {
+              "value": "event-batch-yeast-starter-reminder",
+              "label": {
+                "en": "Yeast starter reminder",
+                "fr": "Rappel du levain",
+                "de": "Hefestarter-Erinnerung",
+                "es": "Recordatorio del starter"
+              }
+            },
+            {
+              "value": "event-batch-date",
+              "label": {
+                "en": "Batch date",
+                "fr": "Date du brassin",
+                "de": "Sud-Datum",
+                "es": "Fecha del lote"
+              }
+            },
+            {
+              "value": "event-batch-general",
+              "label": {
+                "en": "Other reminder",
+                "fr": "Autre rappel",
+                "de": "Andere Erinnerung",
+                "es": "Otro recordatorio"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer (external id, empty if none)",
+            "fr": "Densimètre (identifiant externe, vide si aucun)",
+            "de": "Spindel (externe ID, leer wenn keine)",
+            "es": "Densímetro (id externo, vacío si no hay)"
+          }
+        },
+        {
+          "key": "batch_name",
+          "type": "string",
+          "label": {
+            "en": "Batch name",
+            "fr": "Nom du brassin",
+            "de": "Name des Suds",
+            "es": "Nombre del lote"
+          }
+        },
+        {
+          "key": "batch_number",
+          "type": "number",
+          "label": {
+            "en": "Batch number",
+            "fr": "Numéro du brassin",
+            "de": "Sudnummer",
+            "es": "Número de lote"
+          }
+        },
+        {
+          "key": "event_type",
+          "type": "string",
+          "label": {
+            "en": "Reminder type",
+            "fr": "Type de rappel",
+            "de": "Art der Erinnerung",
+            "es": "Tipo de recordatorio"
+          }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        }
+      ]
+    },
+    {
+      "key": "readings_stopped",
+      "label": {
+        "en": "A hydrometer stops sending",
+        "fr": "Un densimètre n'envoie plus rien",
+        "de": "Eine Spindel sendet nicht mehr",
+        "es": "Un densímetro deja de enviar"
+      },
+      "description": {
+        "en": "No reading for the hours of the configuration while its batch is active (battery, Wi-Fi).",
+        "fr": "Aucun relevé pendant la durée de la configuration alors que son brassin est actif (batterie, Wi-Fi).",
+        "de": "Kein Messwert während der Stunden der Konfiguration, obwohl der Sud aktiv ist (Batterie, WLAN).",
+        "es": "Ninguna lectura durante las horas de la configuración con el lote activo (batería, Wi-Fi)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Hydrometer",
+            "fr": "Densimètre",
+            "de": "Spindel",
+            "es": "Densímetro"
+          },
+          "description": {
+            "en": "Empty: every hydrometer.",
+            "fr": "Vide : tous les densimètres.",
+            "de": "Leer: alle Spindeln.",
+            "es": "Vacío: todos los densímetros."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer (external id, empty if none)",
+            "fr": "Densimètre (identifiant externe, vide si aucun)",
+            "de": "Spindel (externe ID, leer wenn keine)",
+            "es": "Densímetro (id externo, vacío si no hay)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer name",
+            "fr": "Nom du densimètre",
+            "de": "Name der Spindel",
+            "es": "Nombre del densímetro"
+          }
+        },
+        {
+          "key": "batch_name",
+          "type": "string",
+          "label": {
+            "en": "Batch name",
+            "fr": "Nom du brassin",
+            "de": "Name des Suds",
+            "es": "Nombre del lote"
+          }
+        },
+        {
+          "key": "minutes_since_reading",
+          "type": "number",
+          "label": {
+            "en": "Minutes since the last reading",
+            "fr": "Minutes depuis le dernier relevé",
+            "de": "Minuten seit dem letzten Messwert",
+            "es": "Minutos desde la última lectura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "readings_resumed",
+      "label": {
+        "en": "A hydrometer sends again",
+        "fr": "Un densimètre envoie de nouveau",
+        "de": "Eine Spindel sendet wieder",
+        "es": "Un densímetro vuelve a enviar"
+      },
+      "description": {
+        "en": "Readings come back after a stop.",
+        "fr": "Les relevés reviennent après une interruption.",
+        "de": "Die Messwerte kommen nach einer Unterbrechung zurück.",
+        "es": "Las lecturas vuelven tras una interrupción."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Hydrometer",
+            "fr": "Densimètre",
+            "de": "Spindel",
+            "es": "Densímetro"
+          },
+          "description": {
+            "en": "Empty: every hydrometer.",
+            "fr": "Vide : tous les densimètres.",
+            "de": "Leer: alle Spindeln.",
+            "es": "Vacío: todos los densímetros."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer (external id, empty if none)",
+            "fr": "Densimètre (identifiant externe, vide si aucun)",
+            "de": "Spindel (externe ID, leer wenn keine)",
+            "es": "Densímetro (id externo, vacío si no hay)"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Hydrometer name",
+            "fr": "Nom du densimètre",
+            "de": "Name der Spindel",
+            "es": "Nombre del densímetro"
+          }
+        },
+        {
+          "key": "batch_name",
+          "type": "string",
+          "label": {
+            "en": "Batch name",
+            "fr": "Nom du brassin",
+            "de": "Name des Suds",
+            "es": "Nombre del lote"
+          }
+        },
+        {
+          "key": "minutes_since_reading",
+          "type": "number",
+          "label": {
+            "en": "Minutes since the last reading",
+            "fr": "Minutes depuis le dernier relevé",
+            "de": "Minuten seit dem letzten Messwert",
+            "es": "Minutos desde la última lectura"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "set_batch_status",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Set the status of a batch",
+        "fr": "Changer le statut d'un brassin",
+        "de": "Status eines Suds setzen",
+        "es": "Cambiar el estado de un lote"
+      },
+      "description": {
+        "en": "The batch of a hydrometer, or a recent batch by its number. Needs the “Edit Batches” scope.",
+        "fr": "Le brassin d'un densimètre, ou un brassin récent par son numéro. Nécessite le droit « Edit Batches ».",
+        "de": "Der Sud einer Spindel oder ein neuer Sud über seine Nummer. Erfordert „Edit Batches“.",
+        "es": "El lote de un densímetro, o un lote reciente por su número. Requiere «Edit Batches»."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Hydrometer",
+            "fr": "Densimètre",
+            "de": "Spindel",
+            "es": "Densímetro"
+          },
+          "description": {
+            "en": "Its current batch.",
+            "fr": "Son brassin en cours.",
+            "de": "Sein laufender Sud.",
+            "es": "Su lote en curso."
+          }
+        },
+        {
+          "key": "batch_number",
+          "type": "number",
+          "min": 0,
+          "label": {
+            "en": "Or batch number",
+            "fr": "Ou numéro du brassin",
+            "de": "Oder Sudnummer",
+            "es": "O número de lote"
+          },
+          "description": {
+            "en": "Wins over the hydrometer.",
+            "fr": "Prioritaire sur le densimètre.",
+            "de": "Hat Vorrang vor der Spindel.",
+            "es": "Tiene prioridad sobre el densímetro."
+          }
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "required": true,
+          "default": "Conditioning",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          },
+          "options": [
+            {
+              "value": "Planning",
+              "label": {
+                "en": "Planning",
+                "fr": "Planifié",
+                "de": "Planung",
+                "es": "Planificado"
+              }
+            },
+            {
+              "value": "Brewing",
+              "label": {
+                "en": "Brewing",
+                "fr": "Brassage",
+                "de": "Brauen",
+                "es": "Elaboración"
+              }
+            },
+            {
+              "value": "Fermenting",
+              "label": {
+                "en": "Fermenting",
+                "fr": "Fermentation",
+                "de": "Gärung",
+                "es": "Fermentando"
+              }
+            },
+            {
+              "value": "Conditioning",
+              "label": {
+                "en": "Conditioning",
+                "fr": "Garde",
+                "de": "Reifung",
+                "es": "Maduración"
+              }
+            },
+            {
+              "value": "Completed",
+              "label": {
+                "en": "Completed",
+                "fr": "Terminé",
+                "de": "Fertig",
+                "es": "Terminado"
+              }
+            },
+            {
+              "value": "Archived",
+              "label": {
+                "en": "Archived",
+                "fr": "Archivé",
+                "de": "Archiviert",
+                "es": "Archivado"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "batch_name",
+          "type": "string",
+          "label": {
+            "en": "Batch name",
+            "fr": "Nom du brassin",
+            "de": "Name des Suds",
+            "es": "Nombre del lote"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Read Brewfather now",
+        "fr": "Relever Brewfather",
+        "de": "Brewfather jetzt abfragen",
+        "es": "Leer Brewfather ahora"
+      },
+      "description": {
+        "en": "Reads the batches now instead of waiting for the next reading (once a minute at most).",
+        "fr": "Relève les brassins maintenant au lieu d'attendre le prochain relevé (une fois par minute au plus).",
+        "de": "Liest die Sude jetzt, statt auf die nächste Abfrage zu warten (höchstens einmal pro Minute).",
+        "es": "Lee los lotes ahora en lugar de esperar a la siguiente lectura (una vez por minuto como máximo)."
+      },
+      "outputs": [
+        {
+          "key": "fermenting",
+          "type": "number",
+          "label": {
+            "en": "Batches fermenting",
+            "fr": "Brassins en fermentation",
+            "de": "Sude in Gärung",
+            "es": "Lotes fermentando"
+          }
+        },
+        {
+          "key": "conditioning",
+          "type": "number",
+          "label": {
+            "en": "Batches conditioning",
+            "fr": "Brassins en garde",
+            "de": "Sude in Reifung",
+            "es": "Lotes madurando"
+          }
+        }
+      ]
+    }
+  ]
+}

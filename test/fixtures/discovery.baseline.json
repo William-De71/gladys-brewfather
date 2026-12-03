@@ -1,0 +1,454 @@
+{
+  "devices": {
+    "hydrometer": {
+      "external_id": "ext:test-integration:hydrometer:ispindel%3AGREEN",
+      "should_poll": false,
+      "params": ["BREWFATHER_SOURCE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:hydrometer:ispindel%3AGREEN:gravity",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0.95,
+          "max": 1.2,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:ispindel%3AGREEN:temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -10,
+          "max": 50,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:ispindel%3AGREEN:abv",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 25,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:ispindel%3AGREEN:profile_temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -10,
+          "max": 50,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:ispindel%3AGREEN:batch",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:ispindel%3AGREEN:step",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "hydrometer_without_batch": {
+      "external_id": "ext:test-integration:hydrometer:tilt%3ARED",
+      "should_poll": false,
+      "params": ["BREWFATHER_SOURCE"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:hydrometer:tilt%3ARED:gravity",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0.95,
+          "max": 1.2,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:tilt%3ARED:temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -10,
+          "max": 50,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:tilt%3ARED:abv",
+          "category": "counter-sensor",
+          "type": "decimal",
+          "min": 0,
+          "max": 25,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:tilt%3ARED:profile_temperature",
+          "category": "temperature-sensor",
+          "type": "decimal",
+          "unit": "celsius",
+          "min": -10,
+          "max": 50,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:tilt%3ARED:batch",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:hydrometer:tilt%3ARED:step",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "user_id",
+        "type": "string"
+      },
+      {
+        "key": "api_key",
+        "type": "secret"
+      },
+      {
+        "key": "refresh_minutes",
+        "type": "select"
+      },
+      {
+        "key": "stable_hours",
+        "type": "select"
+      },
+      {
+        "key": "silent_hours",
+        "type": "number"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      },
+      {
+        "key": "data_use",
+        "type": "section"
+      }
+    ],
+    "config_options": {
+      "refresh_minutes": ["5", "10", "15", "30"],
+      "stable_hours": ["24", "48", "72"],
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "fermentation",
+        "settings": []
+      },
+      {
+        "key": "gravity",
+        "settings": ["device"]
+      },
+      {
+        "key": "status",
+        "settings": []
+      }
+    ],
+    "widget_actions": ["refresh"],
+    "scene_triggers": [
+      {
+        "key": "batch_status_changed",
+        "fields": [
+          {
+            "key": "status",
+            "options": [
+              "Planning",
+              "Brewing",
+              "Fermenting",
+              "Conditioning",
+              "Completed",
+              "Archived"
+            ]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "batch_name",
+            "type": "string"
+          },
+          {
+            "key": "batch_number",
+            "type": "number"
+          },
+          {
+            "key": "status",
+            "type": "string"
+          },
+          {
+            "key": "previous_status",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "fermentation_stable",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "batch_name",
+            "type": "string"
+          },
+          {
+            "key": "batch_number",
+            "type": "number"
+          },
+          {
+            "key": "gravity",
+            "type": "number"
+          },
+          {
+            "key": "abv",
+            "type": "number"
+          },
+          {
+            "key": "attenuation",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "fermentation_step_started",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "batch_name",
+            "type": "string"
+          },
+          {
+            "key": "batch_number",
+            "type": "number"
+          },
+          {
+            "key": "step_name",
+            "type": "string"
+          },
+          {
+            "key": "target_temperature",
+            "type": "number"
+          },
+          {
+            "key": "previous_temperature",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "batch_event_due",
+        "fields": [
+          {
+            "key": "event_type",
+            "options": [
+              "event-batch-dry-hop",
+              "event-batch-ferm-step",
+              "event-batch-ferm-completed",
+              "event-batch-bottling-day",
+              "event-batch-brew-day",
+              "event-batch-brew-day-reminder",
+              "event-batch-yeast-starter-reminder",
+              "event-batch-date",
+              "event-batch-general"
+            ]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "batch_name",
+            "type": "string"
+          },
+          {
+            "key": "batch_number",
+            "type": "number"
+          },
+          {
+            "key": "event_type",
+            "type": "string"
+          },
+          {
+            "key": "title",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "readings_stopped",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "batch_name",
+            "type": "string"
+          },
+          {
+            "key": "minutes_since_reading",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "readings_resumed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "batch_name",
+            "type": "string"
+          },
+          {
+            "key": "minutes_since_reading",
+            "type": "number"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "set_batch_status",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "batch_number",
+            "options": []
+          },
+          {
+            "key": "status",
+            "options": [
+              "Planning",
+              "Brewing",
+              "Fermenting",
+              "Conditioning",
+              "Completed",
+              "Archived"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "batch_name",
+            "type": "string"
+          },
+          {
+            "key": "status",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "refresh",
+        "fields": [],
+        "outputs": [
+          {
+            "key": "fermenting",
+            "type": "number"
+          },
+          {
+            "key": "conditioning",
+            "type": "number"
+          }
+        ]
+      }
+    ]
+  }
+}

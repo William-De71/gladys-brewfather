@@ -1,0 +1,18 @@
+Gladys Brewfather integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It calls the official Brewfather REST API v2 (https://docs.brewfather.app/api)
+with the user id and an API key the user creates in Brewfather, under the
+Brewfather API Terms of Service
+(https://docs.brewfather.app/legal/api-terms-of-service). Brewfather is a
+trademark of Warpkode AS; this integration is not affiliated with nor
+endorsed by Brewfather.
+
+Protocol knowledge
+------------------
+The endpoints, the authentication, the rate limit, the batch, reading,
+fermentation step and event objects come from the official Brewfather API
+documentation. The ABV formula (OG − SG) × 131.25 is the usual home-brewing
+approximation. No code was copied from anywhere.
